@@ -1,0 +1,2739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiSync - All-in-One Home Services Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --success: #10b981;
+            --danger: #ef4444;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #0da271;
+        }
+
+        .btn-sm {
+            padding: 0.4rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--gray);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        /* Features Section */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        /* Services Section */
+        .services {
+            background-color: #f8fafc;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* How It Works */
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--light-gray);
+            z-index: 1;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+
+        /* USP Section */
+        .usp {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .usp .section-title h2 {
+            color: white;
+        }
+
+        .usp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .usp-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .usp-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            margin: auto;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .modal-header h2 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--light-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .forgot-password {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--light-gray);
+            position: sticky;
+            bottom: 0;
+            background: white;
+        }
+
+        .modal-footer .btn {
+            width: 100%;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .dashboard-header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            padding: 1rem 0;
+        }
+
+        .dashboard-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .dashboard-content {
+            padding: 2rem 0;
+        }
+
+        .dashboard-section {
+            margin-bottom: 3rem;
+        }
+
+        .dashboard-section h2 {
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background-color: #fef3c7;
+            color: #d97706;
+        }
+
+        .status-assigned {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-in-progress {
+            background-color: #fef3c7;
+            color: #d97706;
+        }
+
+        .status-completed {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .status-cancelled {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .service-details {
+            margin-bottom: 1rem;
+        }
+
+        .service-details p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .service-details span {
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: var(--light-gray);
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .progress-25 {
+            width: 25%;
+        }
+
+        .progress-50 {
+            width: 50%;
+        }
+
+        .progress-75 {
+            width: 75%;
+        }
+
+        .progress-100 {
+            width: 100%;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .card-actions .btn {
+            flex: 1;
+            padding: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Booking Modal */
+        .booking-modal {
+            display: none;
+        }
+
+        .booking-form {
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .service-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-category {
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .service-category:hover {
+            border-color: var(--primary);
+        }
+
+        .service-category.selected {
+            border-color: var(--primary);
+            background-color: #eff6ff;
+        }
+
+        .service-category i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .time-slot {
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            padding: 0.75rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .time-slot:hover {
+            border-color: var(--primary);
+        }
+
+        .time-slot.selected {
+            border-color: var(--primary);
+            background-color: #eff6ff;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--light-gray);
+        }
+
+        /* AI Chatbot */
+        .ai-chatbot {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .ai-chatbot:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-window {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 350px;
+            height: 450px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            display: none;
+            flex-direction: column;
+            z-index: 101;
+        }
+
+        .chat-header {
+            padding: 1rem;
+            background-color: var(--primary);
+            color: white;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border-radius: var(--border-radius);
+            max-width: 80%;
+        }
+
+        .message.bot {
+            background-color: #f1f5f9;
+            align-self: flex-start;
+        }
+
+        .message.user {
+            background-color: var(--primary);
+            color: white;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+
+        .chat-input {
+            padding: 1rem;
+            border-top: 1px solid var(--light-gray);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+        }
+
+        /* Partner Tabs */
+        .partner-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--light-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .partner-tab {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .partner-tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .partner-tab-content {
+            display: none;
+        }
+
+        .partner-tab-content.active {
+            display: block;
+        }
+
+        /* Fair Pricing Section */
+        .pricing-section {
+            background-color: #f8fafc;
+            padding: 3rem 0;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .price-list {
+            text-align: left;
+            margin-top: 1.5rem;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .price-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .nav-links, .nav-buttons {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .steps {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .steps::before {
+                display: none;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .service-categories {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+
+            .card-actions {
+                flex-direction: column;
+            }
+
+            .chat-window {
+                width: 300px;
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landingPage">
+        <!-- Header -->
+        <header>
+            <div class="container">
+                <nav class="navbar">
+                    <div class="logo">
+                        <i class="fas fa-home"></i>
+                        <span>ServiSync</span>
+                    </div>
+                    <div class="nav-links">
+                        <a href="#home">Home</a>
+                        <a href="#services">Services</a>
+                        <a href="#pricing">Pricing</a>
+                        <a href="#how-it-works">How It Works</a>
+                        <a href="#features">Features</a>
+                    </div>
+                    <div class="nav-buttons">
+                        <button class="btn btn-outline" id="loginBtn">Login</button>
+                        <button class="btn btn-primary" id="signupBtn">Sign Up</button>
+                    </div>
+                    <div class="mobile-menu">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <h1>One App. Every Service. Anytime.</h1>
+                <p>ServiSync is your all-in-one platform for reliable home services. From domestic help to technical repairs, we bring verified professionals to your doorstep with transparent pricing and guaranteed service.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" id="bookServiceBtn">Book a Service</button>
+                    <button class="btn btn-outline">Learn More</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="section" id="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Choose ServiSync?</h2>
+                    <p>We solve the common problems faced by customers when looking for home services</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <h3>Verified Professionals</h3>
+                        <p>Every partner undergoes police verification and certification to ensure your safety and peace of mind.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h3>Transparent Pricing</h3>
+                        <p>No hidden charges or last-minute surprises. We offer fixed rates with our lowest price guarantee.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>AI-Powered Support</h3>
+                        <p>Get instant assistance with our 24/7 AI customer support for quick resolutions to your queries.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Real-Time Tracking</h3>
+                        <p>Track your service provider's location and estimated arrival time in real-time.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Damage Coverage</h3>
+                        <p>We provide assured safety with compensation for any damages that occur during service.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h3>Work Guarantee</h3>
+                        <p>Service continues until completed to your satisfaction with no extra charges.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section services" id="services">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Services</h2>
+                    <p>Comprehensive home services for all your needs</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h3>Domestic Help</h3>
+                        <p>Cook, cleaner, driver, gardener, and more for your daily household needs.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>Technical Services</h3>
+                        <p>Electrician, plumber, carpenter, AC/fridge/TV repairs and maintenance.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3>Lifestyle Services</h3>
+                        <p>Makeup artist, salon services, painter, event decorators for special occasions.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                        </div>
+                        <h3>Specialized Services</h3>
+                        <p>Home automation, appliance installation, pest control, and deep cleaning.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fair Pricing Section -->
+        <section class="section pricing-section" id="pricing">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Fair & Transparent Pricing</h2>
+                    <p>No hidden charges. What you see is what you pay</p>
+                </div>
+                <div class="cards-grid">
+                    <div class="pricing-card">
+                        <h3>Domestic Services</h3>
+                        <div class="price-list">
+                            <div class="price-item">
+                                <span>Cook</span>
+                                <span>₹800 - ₹2,000/day</span>
+                            </div>
+                            <div class="price-item">
+                                <span>Cleaner</span>
+                                <span>₹600 - ₹1,000/day</span>
+                            </div>
+                            <div class="price-item">
+                                <span>Driver</span>
+                                <span>₹1,000 - ₹2,500/day</span>
+                            </div>
+                            <div class="price-item">
+                                <span>Gardener</span>
+                                <span>₹500 - ₹1,200/day</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Technical Services</h3>
+                        <div class="price-list">
+                            <div class="price-item">
+                                <span>Electrician</span>
+                                <span>₹800 - ₹1,500/service</span>
+                            </div>
+                            <div class="price-item">
+                                <span>Plumber</span>
+                                <span>₹500 - ₹1,200/service</span>
+                            </div>
+                            <div class="price-item">
+                                <span>AC Repair</span>
+                                <span>₹1,000 - ₹2,500/service</span>
+                            </div>
+                            <div class="price-item">
+                                <span>Carpenter</span>
+                                <span>₹700 - ₹1,800/service</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Specialized Services</h3>
+                        <div class="price-list">
+                            <div class="price-item">
+                                <span>Pest Control</span>
+                                <span>₹1,500 - ₹3,000/service</span>
+                            </div>
+                            <div class="price-item">
+                                <span>Deep Cleaning</span>
+                                <span>₹2,000 - ₹5,000/service</span>
+                            </div>
+                            <div class="price-item">
+                                <span>Painting</span>
+                                <span>₹15 - ₹35/sq.ft</span>
+                            </div>
+                            <div class="price-item">
+                                <span>Appliance Installation</span>
+                                <span>₹800 - ₹2,000/service</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="section" id="how-it-works">
+            <div class="container">
+                <div class="section-title">
+                    <h2>How ServiSync Works</h2>
+                    <p>Simple steps to get your home services done</p>
+                </div>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Book Appointment</h3>
+                        <p>Select your required service through our app or website</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Choose Partner</h3>
+                        <p>Pick from verified professionals based on ratings and reviews</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Select Time Slot</h3>
+                        <p>Choose a convenient time or accept our suggested timing</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>Track & Complete</h3>
+                        <p>Track arrival in real-time and get service with guarantee</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- USP Section -->
+        <section class="section usp">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Unique Selling Propositions</h2>
+                    <p>What makes ServiSync the best choice for your home services</p>
+                </div>
+                <div class="usp-grid">
+                    <div class="usp-card">
+                        <div class="usp-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>All-in-One Platform</h3>
+                        <p>All household services in a single app - no need for multiple applications</p>
+                    </div>
+                    <div class="usp-card">
+                        <div class="usp-icon">
+                            <i class="fas fa-tag"></i>
+                        </div>
+                        <h3>Lowest Price Guarantee</h3>
+                        <p>Competitive and transparent pricing with our price match guarantee</p>
+                    </div>
+                    <div class="usp-card">
+                        <div class="usp-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <h3>Verified Partners Only</h3>
+                        <p>Safety, professionalism, and trust ensured with thorough verification</p>
+                    </div>
+                    <div class="usp-card">
+                        <div class="usp-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Damage Coverage</h3>
+                        <p>Assured repair or compensation guarantee for any service-related damages</p>
+                    </div>
+                    <div class="usp-card">
+                        <div class="usp-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>AI-Powered Support</h3>
+                        <p>Instant, reliable customer support available 24/7</p>
+                    </div>
+                    <div class="usp-card">
+                        <div class="usp-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>Work Guarantee</h3>
+                        <p>No extra charges until your task is completed to your satisfaction</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                    <i class="fas fa-home"></i>
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h2>Welcome to ServiSync</h2>
+                <p>Your personal assistant for home services</p>
+            </div>
+            <div class="modal-body">
+                <div class="tabs">
+                    <div class="tab active" data-tab="customer">Customer</div>
+                    <div class="tab" data-tab="partner">Service Partner</div>
+                    <div class="tab" data-tab="company">Company</div>
+                </div>
+                
+                <div class="tab-content active" id="customer-tab">
+                    <div class="form-group">
+                        <label for="customer-email">Email</label>
+                        <input type="email" id="customer-email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-password">Password</label>
+                        <input type="password" id="customer-password" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-options">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="customer-remember-me">
+                            <label for="customer-remember-me">Remember me</label>
+                        </div>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="partner-tab">
+                    <div class="form-group">
+                        <label for="partner-email">Email</label>
+                        <input type="email" id="partner-email" placeholder="rajesh@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="partner-password">Password</label>
+                        <input type="password" id="partner-password" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="partner-service">Service Type</label>
+                        <select id="partner-service" required>
+                            <option value="">Select your service</option>
+                            <option value="plumber">Plumber</option>
+                            <option value="electrician">Electrician</option>
+                            <option value="carpenter">Carpenter</option>
+                            <option value="ac-repair">AC Repair</option>
+                            <option value="cleaner">Cleaner</option>
+                            <option value="cook">Cook</option>
+                            <option value="painter">Painter</option>
+                        </select>
+                    </div>
+                    <div class="form-options">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="partner-remember-me">
+                            <label for="partner-remember-me">Remember me</label>
+                        </div>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="company-tab">
+                    <div class="form-group">
+                        <label for="company-email">Email</label>
+                        <input type="email" id="company-email" placeholder="admin@servisync.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="company-password">Password</label>
+                        <input type="password" id="company-password" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-options">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="company-remember-me">
+                            <label for="company-remember-me">Remember me</label>
+                        </div>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="loginSubmit">Login</button>
+                <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem;">
+                    Don't have an account? <a href="#" id="showSignup" style="color: var(--primary);">Sign up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                    <i class="fas fa-home"></i>
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h2>Create Account</h2>
+                <p>Join ServiSync today</p>
+            </div>
+            <div class="modal-body">
+                <div class="tabs">
+                    <div class="tab active" data-tab="customer-signup">Customer</div>
+                    <div class="tab" data-tab="partner-signup">Service Partner</div>
+                </div>
+                
+                <div class="tab-content active" id="customer-signup-tab">
+                    <div class="form-group">
+                        <label for="customer-signup-name">Full Name</label>
+                        <input type="text" id="customer-signup-name" placeholder="John Smith" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-signup-email">Email</label>
+                        <input type="email" id="customer-signup-email" placeholder="name@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-signup-phone">Phone Number</label>
+                        <input type="tel" id="customer-signup-phone" placeholder="+91 98765 43210" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-signup-password">Password</label>
+                        <input type="password" id="customer-signup-password" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-signup-confirm">Confirm Password</label>
+                        <input type="password" id="customer-signup-confirm" placeholder="••••••••" required>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="partner-signup-tab">
+                    <div class="form-group">
+                        <label for="partner-signup-name">Full Name</label>
+                        <input type="text" id="partner-signup-name" placeholder="Rajesh Kumar" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="partner-signup-email">Email</label>
+                        <input type="email" id="partner-signup-email" placeholder="partner@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="partner-signup-phone">Phone Number</label>
+                        <input type="tel" id="partner-signup-phone" placeholder="+91 98765 43210" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="partner-signup-service">Service Type</label>
+                        <select id="partner-signup-service" required>
+                            <option value="">Select your service</option>
+                            <option value="plumber">Plumber</option>
+                            <option value="electrician">Electrician</option>
+                            <option value="carpenter">Carpenter</option>
+                            <option value="ac-repair">AC Repair</option>
+                            <option value="cleaner">Cleaner</option>
+                            <option value="cook">Cook</option>
+                            <option value="painter">Painter</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="partner-signup-experience">Years of Experience</label>
+                        <input type="number" id="partner-signup-experience" placeholder="5" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="partner-signup-password">Password</label>
+                        <input type="password" id="partner-signup-password" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="partner-signup-confirm">Confirm Password</label>
+                        <input type="password" id="partner-signup-confirm" placeholder="••••••••" required>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="signupSubmit">Create Account</button>
+                <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem;">
+                    Already have an account? <a href="#" id="showLogin" style="color: var(--primary);">Login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot -->
+    <div class="ai-chatbot" id="aiChatbot">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <h3>ServiSync Assistant</h3>
+            <button class="btn btn-sm btn-outline" id="closeChat" style="color: white; border-color: white;">Close</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                Hello! I'm your ServiSync assistant. How can I help you today?
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Type your message...">
+            <button class="btn btn-primary btn-sm" id="sendMessage">Send</button>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Book a Service</h2>
+                <p>Select the service you need and choose a convenient time</p>
+            </div>
+            <div class="modal-body booking-form">
+                <div class="form-group">
+                    <label>Select Service Category</label>
+                    <div class="service-categories">
+                        <div class="service-category" data-category="domestic">
+                            <i class="fas fa-utensils"></i>
+                            <p>Domestic Help</p>
+                        </div>
+                        <div class="service-category" data-category="technical">
+                            <i class="fas fa-tools"></i>
+                            <p>Technical Services</p>
+                        </div>
+                        <div class="service-category" data-category="lifestyle">
+                            <i class="fas fa-palette"></i>
+                            <p>Lifestyle Services</p>
+                        </div>
+                        <div class="service-category" data-category="specialized">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            <p>Specialized Services</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="service-type">Select Specific Service</label>
+                    <select id="service-type" class="form-group input">
+                        <option value="">Select a service</option>
+                        <option value="cook">Cook</option>
+                        <option value="cleaner">Cleaner</option>
+                        <option value="electrician">Electrician</option>
+                        <option value="plumber">Plumber</option>
+                        <option value="ac-repair">AC Repair</option>
+                        <option value="painter">Painter</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="service-date">Select Date</label>
+                    <input type="date" id="service-date" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Select Time Slot</label>
+                    <div class="time-slots">
+                        <div class="time-slot" data-time="09:00">9:00 AM</div>
+                        <div class="time-slot" data-time="10:00">10:00 AM</div>
+                        <div class="time-slot" data-time="11:00">11:00 AM</div>
+                        <div class="time-slot" data-time="12:00">12:00 PM</div>
+                        <div class="time-slot" data-time="14:00">2:00 PM</div>
+                        <div class="time-slot" data-time="15:00">3:00 PM</div>
+                        <div class="time-slot" data-time="16:00">4:00 PM</div>
+                        <div class="time-slot" data-time="17:00">5:00 PM</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="service-address">Service Address</label>
+                    <textarea id="service-address" rows="3" placeholder="Enter your complete address" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="special-notes">Special Instructions (Optional)</label>
+                    <textarea id="special-notes" rows="2" placeholder="Any specific requirements or notes for the service provider"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelBooking">Cancel</button>
+                <button class="btn btn-primary" id="confirmBooking">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Dashboard -->
+    <div class="dashboard" id="customerDashboard">
+        <div class="dashboard-header">
+            <div class="container">
+                <div class="dashboard-nav">
+                    <div class="logo">
+                        <i class="fas fa-home"></i>
+                        <span>ServiSync</span>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-avatar" id="customerAvatar">JS</div>
+                        <span id="customerName">John Smith</span>
+                        <button class="btn btn-outline" id="customerLogout">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-content container">
+            <div class="dashboard-section">
+                <h2>My Bookings</h2>
+                <div id="customerBookings">
+                    <!-- Bookings will be dynamically added here -->
+                </div>
+            </div>
+            
+            <div class="dashboard-section">
+                <h2>Quick Actions</h2>
+                <div class="cards-grid">
+                    <div class="card" style="text-align: center; cursor: pointer;" id="newBookingBtn">
+                        <div class="feature-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <h3>Book New Service</h3>
+                        <p>Schedule a new home service</p>
+                    </div>
+                    
+                    <div class="card" style="text-align: center;">
+                        <div class="feature-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h3>Service History</h3>
+                        <p>View your past services</p>
+                    </div>
+                    
+                    <div class="card" style="text-align: center;">
+                        <div class="feature-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <h3>Payment Methods</h3>
+                        <p>Manage your payment options</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Partner Dashboard -->
+    <div class="dashboard" id="partnerDashboard">
+        <div class="dashboard-header">
+            <div class="container">
+                <div class="dashboard-nav">
+                    <div class="logo">
+                        <i class="fas fa-home"></i>
+                        <span>ServiSync</span>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-avatar" id="partnerAvatar">RK</div>
+                        <span id="partnerName">Rajesh Kumar</span>
+                        <button class="btn btn-outline" id="partnerLogout">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-content container">
+            <div class="partner-tabs">
+                <div class="partner-tab active" data-tab="assigned">Assigned Services</div>
+                <div class="partner-tab" data-tab="in-progress">In Progress</div>
+                <div class="partner-tab" data-tab="completed">Completed</div>
+            </div>
+            
+            <div class="partner-tab-content active" id="assigned-tab">
+                <h2>Assigned Services</h2>
+                <div id="partnerAssignedServices">
+                    <!-- Assigned services will be dynamically added here -->
+                </div>
+            </div>
+            
+            <div class="partner-tab-content" id="in-progress-tab">
+                <h2>Services In Progress</h2>
+                <div id="partnerInProgressServices">
+                    <!-- In-progress services will be dynamically added here -->
+                </div>
+            </div>
+            
+            <div class="partner-tab-content" id="completed-tab">
+                <h2>Completed Services</h2>
+                <div id="partnerCompletedServices">
+                    <!-- Completed services will be dynamically added here -->
+                </div>
+            </div>
+            
+            <div class="dashboard-section">
+                <h2>My Schedule</h2>
+                <div class="card">
+                    <div class="service-details">
+                        <p>Today's Appointments: <span id="todayAppointments">0</span></p>
+                        <p>Completed This Week: <span id="completedThisWeek">0</span></p>
+                        <p>Earnings This Month: <span id="earningsThisMonth">₹0</span></p>
+                        <p>Overall Rating: <span id="overallRating">No ratings yet</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Company Dashboard -->
+    <div class="dashboard" id="companyDashboard">
+        <div class="dashboard-header">
+            <div class="container">
+                <div class="dashboard-nav">
+                    <div class="logo">
+                        <i class="fas fa-home"></i>
+                        <span>ServiSync</span>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-avatar">AD</div>
+                        <span>Admin User</span>
+                        <button class="btn btn-outline" id="companyLogout">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-content container">
+            <div class="dashboard-section">
+                <h2>Service Overview</h2>
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Active Services</div>
+                        </div>
+                        <div class="service-details">
+                            <p>In Progress: <span id="inProgressCount">0</span></p>
+                            <p>Scheduled: <span id="scheduledCount">0</span></p>
+                            <p>Completed Today: <span id="completedToday">0</span></p>
+                            <p>Cancelled: <span id="cancelledCount">0</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Partner Management</div>
+                        </div>
+                        <div class="service-details">
+                            <p>Total Partners: <span id="totalPartners">0</span></p>
+                            <p>Available Today: <span id="availablePartners">0</span></p>
+                            <p>Pending Verification: <span id="pendingVerification">0</span></p>
+                            <p>Avg. Rating: <span id="avgRating">0</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Revenue</div>
+                        </div>
+                        <div class="service-details">
+                            <p>Today: <span id="revenueToday">₹0</span></p>
+                            <p>This Week: <span id="revenueWeek">₹0</span></p>
+                            <p>This Month: <span id="revenueMonth">₹0</span></p>
+                            <p>Growth: <span id="revenueGrowth">0%</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-section">
+                <h2>All Bookings</h2>
+                <div id="allBookings">
+                    <!-- All bookings will be dynamically added here -->
+                </div>
+            </div>
+            
+            <div class="dashboard-section">
+                <h2>Partner Earnings</h2>
+                <div id="partnerEarnings">
+                    <!-- Partner earnings will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ServiSync</h3>
+                    <p>Your all-in-one platform for reliable home services. Bringing verified professionals to your doorstep with transparent pricing and guaranteed service.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#features">Features</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Domestic Help</a></li>
+                        <li><a href="#">Technical Services</a></li>
+                        <li><a href="#">Lifestyle Services</a></li>
+                        <li><a href="#">Specialized Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> support@servisync.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Service Lane, Metro City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ServiSync. All rights reserved. | Team Quad Force</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data storage
+        let bookings = JSON.parse(localStorage.getItem('servisyncBookings')) || [];
+        let partners = JSON.parse(localStorage.getItem('servisyncPartners')) || [];
+        let customers = JSON.parse(localStorage.getItem('servisyncCustomers')) || [];
+        let currentUser = null;
+        let userType = null;
+        let partnerServiceType = null;
+
+        // DOM Elements
+        const landingPage = document.getElementById('landingPage');
+        const loginModal = document.getElementById('loginModal');
+        const signupModal = document.getElementById('signupModal');
+        const bookingModal = document.getElementById('bookingModal');
+        const customerDashboard = document.getElementById('customerDashboard');
+        const partnerDashboard = document.getElementById('partnerDashboard');
+        const companyDashboard = document.getElementById('companyDashboard');
+        const aiChatbot = document.getElementById('aiChatbot');
+        const chatWindow = document.getElementById('chatWindow');
+        
+        // Login elements
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const loginSubmit = document.getElementById('loginSubmit');
+        const signupSubmit = document.getElementById('signupSubmit');
+        const showSignup = document.getElementById('showSignup');
+        const showLogin = document.getElementById('showLogin');
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        // Booking elements
+        const bookServiceBtn = document.getElementById('bookServiceBtn');
+        const newBookingBtn = document.getElementById('newBookingBtn');
+        const cancelBooking = document.getElementById('cancelBooking');
+        const confirmBooking = document.getElementById('confirmBooking');
+        const serviceCategories = document.querySelectorAll('.service-category');
+        const timeSlots = document.querySelectorAll('.time-slot');
+        
+        // Logout buttons
+        const customerLogout = document.getElementById('customerLogout');
+        const partnerLogout = document.getElementById('partnerLogout');
+        const companyLogout = document.getElementById('companyLogout');
+        
+        // Partner tabs
+        const partnerTabs = document.querySelectorAll('.partner-tab');
+        const partnerTabContents = document.querySelectorAll('.partner-tab-content');
+        
+        // AI Chat elements
+        const closeChat = document.getElementById('closeChat');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendMessage = document.getElementById('sendMessage');
+
+        // Initialize with some sample data if empty
+        if (bookings.length === 0) {
+            bookings = [
+                {
+                    id: 1,
+                    customerName: "John Smith",
+                    customerEmail: "john@example.com",
+                    serviceType: "AC Repair",
+                    serviceCategory: "technical",
+                    date: "2023-10-15",
+                    time: "14:00",
+                    address: "123 MG Road, Apartment 5B",
+                    status: "completed",
+                    progress: 100,
+                    assignedPartner: "Rajesh Kumar",
+                    cost: "₹1,200",
+                    rating: "★★★★★",
+                    specialNotes: "AC not cooling properly",
+                    partnerEarnings: "₹840"
+                },
+                {
+                    id: 2,
+                    customerName: "Priya Patel",
+                    customerEmail: "priya@example.com",
+                    serviceType: "Home Cleaning",
+                    serviceCategory: "domestic",
+                    date: "2023-10-20",
+                    time: "10:00",
+                    address: "45 Green Park, House 12",
+                    status: "assigned",
+                    progress: 25,
+                    assignedPartner: "Priya Sharma",
+                    cost: "₹800",
+                    rating: "",
+                    specialNotes: "Deep cleaning required",
+                    partnerEarnings: "₹560"
+                },
+                {
+                    id: 3,
+                    customerName: "Rahul Verma",
+                    customerEmail: "rahul@example.com",
+                    serviceType: "Plumbing",
+                    serviceCategory: "technical",
+                    date: "2023-10-18",
+                    time: "11:00",
+                    address: "78 Lake View, Flat 3C",
+                    status: "in-progress",
+                    progress: 50,
+                    assignedPartner: "Vikram Singh",
+                    cost: "₹650",
+                    rating: "",
+                    specialNotes: "Leaking pipe in kitchen",
+                    partnerEarnings: "₹455"
+                }
+            ];
+            localStorage.setItem('servisyncBookings', JSON.stringify(bookings));
+        }
+
+        if (partners.length === 0) {
+            partners = [
+                {
+                    id: 1,
+                    name: "Rajesh Kumar",
+                    serviceType: "electrician",
+                    email: "rajesh@example.com",
+                    password: "password123",
+                    phone: "+91 98765 43210",
+                    rating: "4.8",
+                    completedJobs: 45,
+                    earnings: "₹45,000",
+                    experience: "8 years"
+                },
+                {
+                    id: 2,
+                    name: "Priya Sharma",
+                    serviceType: "cleaner",
+                    email: "priya@example.com",
+                    password: "password123",
+                    phone: "+91 87654 32109",
+                    rating: "4.7",
+                    completedJobs: 32,
+                    earnings: "₹25,600",
+                    experience: "5 years"
+                },
+                {
+                    id: 3,
+                    name: "Vikram Singh",
+                    serviceType: "plumber",
+                    email: "vikram@example.com",
+                    password: "password123",
+                    phone: "+91 76543 21098",
+                    rating: "4.9",
+                    completedJobs: 38,
+                    earnings: "₹30,400",
+                    experience: "7 years"
+                }
+            ];
+            localStorage.setItem('servisyncPartners', JSON.stringify(partners));
+        }
+
+        if (customers.length === 0) {
+            customers = [
+                {
+                    id: 1,
+                    name: "John Smith",
+                    email: "john@example.com",
+                    password: "password123",
+                    phone: "+91 98765 43210"
+                },
+                {
+                    id: 2,
+                    name: "Priya Patel",
+                    email: "priya@example.com",
+                    password: "password123",
+                    phone: "+91 87654 32109"
+                }
+            ];
+            localStorage.setItem('servisyncCustomers', JSON.stringify(customers));
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Login modal functionality
+            loginBtn.addEventListener('click', function() {
+                loginModal.style.display = 'flex';
+            });
+            
+            // Signup modal functionality
+            signupBtn.addEventListener('click', function() {
+                signupModal.style.display = 'flex';
+            });
+            
+            // Show signup from login
+            showSignup.addEventListener('click', function(e) {
+                e.preventDefault();
+                loginModal.style.display = 'none';
+                signupModal.style.display = 'flex';
+            });
+            
+            // Show login from signup
+            showLogin.addEventListener('click', function(e) {
+                e.preventDefault();
+                signupModal.style.display = 'none';
+                loginModal.style.display = 'flex';
+            });
+            
+            // Close modals when clicking outside
+            loginModal.addEventListener('click', function(e) {
+                if (e.target === loginModal) {
+                    loginModal.style.display = 'none';
+                }
+            });
+            
+            signupModal.addEventListener('click', function(e) {
+                if (e.target === signupModal) {
+                    signupModal.style.display = 'none';
+                }
+            });
+            
+            bookingModal.addEventListener('click', function(e) {
+                if (e.target === bookingModal) {
+                    bookingModal.style.display = 'none';
+                    resetBookingForm();
+                }
+            });
+            
+            // Tab switching for login/signup
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs and contents
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to current tab and corresponding content
+                    this.classList.add('active');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+            
+            // Partner tab switching
+            partnerTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs and contents
+                    partnerTabs.forEach(t => t.classList.remove('active'));
+                    partnerTabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to current tab and corresponding content
+                    this.classList.add('active');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+            
+            // Login submission
+            loginSubmit.addEventListener('click', function() {
+                const activeTab = document.querySelector('.tab.active').getAttribute('data-tab');
+                
+                if (activeTab === 'customer') {
+                    const email = document.getElementById('customer-email').value;
+                    const password = document.getElementById('customer-password').value;
+                    
+                    if (email && password) {
+                        // Find customer by email and password
+                        const customer = customers.find(c => 
+                            c.email === email && c.password === password
+                        );
+                        
+                        if (customer) {
+                            userType = 'customer';
+                            currentUser = customer.name;
+                            document.getElementById('customerName').textContent = customer.name;
+                            document.getElementById('customerAvatar').textContent = 
+                                customer.name.split(' ').map(n => n[0]).join('').toUpperCase();
+                            showDashboard('customer');
+                            updateCustomerDashboard();
+                        } else {
+                            alert('Invalid email or password');
+                        }
+                    } else {
+                        alert('Please enter email and password');
+                    }
+                } else if (activeTab === 'partner') {
+                    const email = document.getElementById('partner-email').value;
+                    const password = document.getElementById('partner-password').value;
+                    const serviceType = document.getElementById('partner-service').value;
+                    
+                    if (email && password && serviceType) {
+                        userType = 'partner';
+                        partnerServiceType = serviceType;
+                        
+                        // Find partner by email and service type
+                        const partner = partners.find(p => 
+                            p.email === email && p.password === password && p.serviceType === serviceType
+                        );
+                        
+                        if (partner) {
+                            currentUser = partner.name;
+                            document.getElementById('partnerName').textContent = `${partner.name} (${serviceType.charAt(0).toUpperCase() + serviceType.slice(1)})`;
+                            document.getElementById('partnerAvatar').textContent = 
+                                partner.name.split(' ').map(n => n[0]).join('').toUpperCase();
+                            showDashboard('partner');
+                            updatePartnerDashboard();
+                        } else {
+                            alert('Invalid credentials or service type');
+                        }
+                    } else {
+                        alert('Please fill all fields');
+                    }
+                } else if (activeTab === 'company') {
+                    const email = document.getElementById('company-email').value;
+                    const password = document.getElementById('company-password').value;
+                    
+                    // Fixed company login credentials
+                    if (email === "admin@servisync.com" && password === "admin123") {
+                        userType = 'company';
+                        currentUser = 'Admin User';
+                        showDashboard('company');
+                        updateCompanyDashboard();
+                    } else {
+                        alert('Invalid admin credentials. Use: admin@servisync.com / admin123');
+                    }
+                }
+                
+                loginModal.style.display = 'none';
+            });
+            
+            // Signup submission
+            signupSubmit.addEventListener('click', function() {
+                const activeTab = document.querySelector('.tab.active').getAttribute('data-tab');
+                
+                if (activeTab === 'customer-signup') {
+                    const name = document.getElementById('customer-signup-name').value;
+                    const email = document.getElementById('customer-signup-email').value;
+                    const phone = document.getElementById('customer-signup-phone').value;
+                    const password = document.getElementById('customer-signup-password').value;
+                    const confirmPassword = document.getElementById('customer-signup-confirm').value;
+                    
+                    if (name && email && phone && password && confirmPassword) {
+                        if (password !== confirmPassword) {
+                            alert('Passwords do not match');
+                            return;
+                        }
+                        
+                        // Check if customer already exists
+                        if (customers.find(c => c.email === email)) {
+                            alert('Customer with this email already exists');
+                            return;
+                        }
+                        
+                        // Create new customer
+                        const newCustomer = {
+                            id: customers.length + 1,
+                            name: name,
+                            email: email,
+                            password: password,
+                            phone: phone
+                        };
+                        
+                        customers.push(newCustomer);
+                        localStorage.setItem('servisyncCustomers', JSON.stringify(customers));
+                        
+                        alert('Account created successfully! Please login.');
+                        signupModal.style.display = 'none';
+                        loginModal.style.display = 'flex';
+                    } else {
+                        alert('Please fill all fields');
+                    }
+                } else if (activeTab === 'partner-signup') {
+                    const name = document.getElementById('partner-signup-name').value;
+                    const email = document.getElementById('partner-signup-email').value;
+                    const phone = document.getElementById('partner-signup-phone').value;
+                    const serviceType = document.getElementById('partner-signup-service').value;
+                    const experience = document.getElementById('partner-signup-experience').value;
+                    const password = document.getElementById('partner-signup-password').value;
+                    const confirmPassword = document.getElementById('partner-signup-confirm').value;
+                    
+                    if (name && email && phone && serviceType && experience && password && confirmPassword) {
+                        if (password !== confirmPassword) {
+                            alert('Passwords do not match');
+                            return;
+                        }
+                        
+                        // Check if partner already exists
+                        if (partners.find(p => p.email === email)) {
+                            alert('Partner with this email already exists');
+                            return;
+                        }
+                        
+                        // Create new partner
+                        const newPartner = {
+                            id: partners.length + 1,
+                            name: name,
+                            email: email,
+                            password: password,
+                            phone: phone,
+                            serviceType: serviceType,
+                            experience: experience + " years",
+                            rating: "0",
+                            completedJobs: 0,
+                            earnings: "₹0"
+                        };
+                        
+                        partners.push(newPartner);
+                        localStorage.setItem('servisyncPartners', JSON.stringify(partners));
+                        
+                        alert('Account created successfully! Please login.');
+                        signupModal.style.display = 'none';
+                        loginModal.style.display = 'flex';
+                    } else {
+                        alert('Please fill all fields');
+                    }
+                }
+            });
+            
+            // Booking functionality
+            bookServiceBtn.addEventListener('click', function() {
+                if (!currentUser) {
+                    loginModal.style.display = 'flex';
+                } else {
+                    bookingModal.style.display = 'flex';
+                }
+            });
+            
+            newBookingBtn.addEventListener('click', function() {
+                bookingModal.style.display = 'flex';
+            });
+            
+            cancelBooking.addEventListener('click', function() {
+                bookingModal.style.display = 'none';
+                resetBookingForm();
+            });
+            
+            confirmBooking.addEventListener('click', function() {
+                const serviceType = document.getElementById('service-type').value;
+                const serviceDate = document.getElementById('service-date').value;
+                const serviceAddress = document.getElementById('service-address').value;
+                
+                if (!serviceType || !serviceDate || !serviceAddress) {
+                    alert('Please fill all required fields');
+                    return;
+                }
+                
+                // Calculate fair price based on service type
+                const priceRanges = {
+                    'cook': { min: 800, max: 2000 },
+                    'cleaner': { min: 600, max: 1000 },
+                    'electrician': { min: 800, max: 1500 },
+                    'plumber': { min: 500, max: 1200 },
+                    'ac-repair': { min: 1000, max: 2500 },
+                    'painter': { min: 700, max: 1800 }
+                };
+                
+                const priceRange = priceRanges[serviceType] || { min: 500, max: 1500 };
+                const cost = Math.floor(Math.random() * (priceRange.max - priceRange.min + 1)) + priceRange.min;
+                const partnerEarnings = Math.floor(cost * 0.7); // 70% to partner
+                
+                // Create new booking
+                const newBooking = {
+                    id: bookings.length + 1,
+                    customerName: currentUser,
+                    customerEmail: customers.find(c => c.name === currentUser)?.email || "customer@example.com",
+                    serviceType: serviceType.charAt(0).toUpperCase() + serviceType.slice(1),
+                    serviceCategory: document.querySelector('.service-category.selected')?.getAttribute('data-category') || 'technical',
+                    date: serviceDate,
+                    time: document.querySelector('.time-slot.selected')?.getAttribute('data-time') || '10:00',
+                    address: serviceAddress,
+                    status: 'pending',
+                    progress: 0,
+                    assignedPartner: '',
+                    cost: `₹${cost}`,
+                    rating: '',
+                    specialNotes: document.getElementById('special-notes').value,
+                    partnerEarnings: `₹${partnerEarnings}`
+                };
+                
+                bookings.push(newBooking);
+                localStorage.setItem('servisyncBookings', JSON.stringify(bookings));
+                
+                alert(`Booking confirmed! Estimated cost: ₹${cost}. Our service partner will contact you soon.`);
+                bookingModal.style.display = 'none';
+                resetBookingForm();
+                
+                // Update dashboard if customer is logged in
+                if (userType === 'customer') {
+                    updateCustomerDashboard();
+                }
+            });
+            
+            // Service category selection
+            serviceCategories.forEach(category => {
+                category.addEventListener('click', function() {
+                    serviceCategories.forEach(c => c.classList.remove('selected'));
+                    this.classList.add('selected');
+                    
+                    // Update service type options based on category
+                    const serviceTypeSelect = document.getElementById('service-type');
+                    serviceTypeSelect.innerHTML = '<option value="">Select a service</option>';
+                    
+                    let services = [];
+                    if (this.getAttribute('data-category') === 'domestic') {
+                        services = ['cook', 'cleaner', 'driver', 'gardener'];
+                    } else if (this.getAttribute('data-category') === 'technical') {
+                        services = ['electrician', 'plumber', 'carpenter', 'ac-repair', 'tv-repair'];
+                    } else if (this.getAttribute('data-category') === 'lifestyle') {
+                        services = ['makeup-artist', 'salon', 'painter', 'event-decorator'];
+                    } else if (this.getAttribute('data-category') === 'specialized') {
+                        services = ['pest-control', 'deep-cleaning', 'appliance-installation', 'home-automation'];
+                    }
+                    
+                    services.forEach(service => {
+                        const option = document.createElement('option');
+                        option.value = service;
+                        option.textContent = service.charAt(0).toUpperCase() + service.slice(1).replace('-', ' ');
+                        serviceTypeSelect.appendChild(option);
+                    });
+                });
+            });
+            
+            // Time slot selection
+            timeSlots.forEach(slot => {
+                slot.addEventListener('click', function() {
+                    timeSlots.forEach(s => s.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Logout functionality
+            customerLogout.addEventListener('click', function() {
+                logout();
+            });
+            
+            partnerLogout.addEventListener('click', function() {
+                logout();
+            });
+            
+            companyLogout.addEventListener('click', function() {
+                logout();
+            });
+            
+            // AI Chat functionality
+            aiChatbot.addEventListener('click', function() {
+                chatWindow.style.display = 'flex';
+            });
+            
+            closeChat.addEventListener('click', function() {
+                chatWindow.style.display = 'none';
+            });
+            
+            sendMessage.addEventListener('click', function() {
+                sendChatMessage();
+            });
+            
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendChatMessage();
+                }
+            });
+            
+            // Mobile menu (placeholder)
+            document.querySelector('.mobile-menu').addEventListener('click', function() {
+                alert('Mobile menu would open here. In a real implementation, this would show/hide the navigation links.');
+            });
+        });
+
+        // Show appropriate dashboard based on user type
+        function showDashboard(type) {
+            landingPage.style.display = 'none';
+            customerDashboard.style.display = 'none';
+            partnerDashboard.style.display = 'none';
+            companyDashboard.style.display = 'none';
+            
+            if (type === 'customer') {
+                customerDashboard.style.display = 'block';
+            } else if (type === 'partner') {
+                partnerDashboard.style.display = 'block';
+            } else if (type === 'company') {
+                companyDashboard.style.display = 'block';
+            }
+        }
+
+        // Update customer dashboard with bookings
+        function updateCustomerDashboard() {
+            const customerBookingsContainer = document.getElementById('customerBookings');
+            customerBookingsContainer.innerHTML = '';
+            
+            const userBookings = bookings.filter(booking => booking.customerName === currentUser);
+            
+            if (userBookings.length === 0) {
+                customerBookingsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-calendar-plus"></i>
+                        <h3>No Bookings Yet</h3>
+                        <p>You haven't booked any services yet. Book your first service to get started!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            userBookings.forEach(booking => {
+                const bookingCard = document.createElement('div');
+                bookingCard.className = 'card';
+                bookingCard.innerHTML = `
+                    <div class="card-header">
+                        <div class="card-title">${booking.serviceType}</div>
+                        <div class="status-badge status-${booking.status}">${booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}</div>
+                    </div>
+                    <div class="service-details">
+                        <p>Service Provider: <span>${booking.assignedPartner || 'Not assigned yet'}</span></p>
+                        <p>Date & Time: <span>${formatDate(booking.date)}, ${booking.time}</span></p>
+                        <p>Estimated Cost: <span>${booking.cost}</span></p>
+                        <p>Address: <span>${booking.address}</span></p>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill progress-${booking.progress}"></div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-outline">Track Service</button>
+                        <button class="btn btn-primary">Contact</button>
+                    </div>
+                `;
+                customerBookingsContainer.appendChild(bookingCard);
+            });
+        }
+
+        // Update partner dashboard with assigned services
+        function updatePartnerDashboard() {
+            // Update assigned services
+            const assignedServicesContainer = document.getElementById('partnerAssignedServices');
+            assignedServicesContainer.innerHTML = '';
+            
+            const assignedServices = bookings.filter(booking => 
+                booking.serviceType.toLowerCase() === partnerServiceType && 
+                booking.status === 'assigned' && 
+                booking.assignedPartner === currentUser
+            );
+            
+            if (assignedServices.length === 0) {
+                assignedServicesContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-tools"></i>
+                        <h3>No Assigned Services</h3>
+                        <p>You don't have any services assigned to you yet.</p>
+                    </div>
+                `;
+            } else {
+                assignedServices.forEach(service => {
+                    const serviceCard = document.createElement('div');
+                    serviceCard.className = 'card';
+                    serviceCard.innerHTML = `
+                        <div class="card-header">
+                            <div class="card-title">${service.serviceType} - ${service.customerName}</div>
+                            <div class="status-badge status-${service.status}">${service.status.charAt(0).toUpperCase() + service.status.slice(1)}</div>
+                        </div>
+                        <div class="service-details">
+                            <p>Address: <span>${service.address}</span></p>
+                            <p>Date & Time: <span>${formatDate(service.date)}, ${service.time}</span></p>
+                            <p>Service Fee: <span>${service.cost}</span></p>
+                            <p>Your Earnings: <span>${service.partnerEarnings}</span></p>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-${service.progress}"></div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-primary" onclick="updateServiceStatus(${service.id}, 'in-progress')">Start Service</button>
+                        </div>
+                    `;
+                    assignedServicesContainer.appendChild(serviceCard);
+                });
+            }
+            
+            // Update in-progress services
+            const inProgressServicesContainer = document.getElementById('partnerInProgressServices');
+            inProgressServicesContainer.innerHTML = '';
+            
+            const inProgressServices = bookings.filter(booking => 
+                booking.serviceType.toLowerCase() === partnerServiceType && 
+                booking.status === 'in-progress' && 
+                booking.assignedPartner === currentUser
+            );
+            
+            if (inProgressServices.length === 0) {
+                inProgressServicesContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-tools"></i>
+                        <h3>No Services In Progress</h3>
+                        <p>You don't have any services in progress right now.</p>
+                    </div>
+                `;
+            } else {
+                inProgressServices.forEach(service => {
+                    const serviceCard = document.createElement('div');
+                    serviceCard.className = 'card';
+                    serviceCard.innerHTML = `
+                        <div class="card-header">
+                            <div class="card-title">${service.serviceType} - ${service.customerName}</div>
+                            <div class="status-badge status-${service.status}">${service.status.charAt(0).toUpperCase() + service.status.slice(1)}</div>
+                        </div>
+                        <div class="service-details">
+                            <p>Address: <span>${service.address}</span></p>
+                            <p>Date & Time: <span>${formatDate(service.date)}, ${service.time}</span></p>
+                            <p>Service Fee: <span>${service.cost}</span></p>
+                            <p>Your Earnings: <span>${service.partnerEarnings}</span></p>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-${service.progress}"></div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-primary" onclick="updateServiceStatus(${service.id}, 'completed')">Mark Complete</button>
+                        </div>
+                    `;
+                    inProgressServicesContainer.appendChild(serviceCard);
+                });
+            }
+            
+            // Update completed services
+            const completedServicesContainer = document.getElementById('partnerCompletedServices');
+            completedServicesContainer.innerHTML = '';
+            
+            const completedServices = bookings.filter(booking => 
+                booking.serviceType.toLowerCase() === partnerServiceType && 
+                booking.status === 'completed' && 
+                booking.assignedPartner === currentUser
+            );
+            
+            if (completedServices.length === 0) {
+                completedServicesContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-tools"></i>
+                        <h3>No Completed Services</h3>
+                        <p>You haven't completed any services yet.</p>
+                    </div>
+                `;
+            } else {
+                completedServices.forEach(service => {
+                    const serviceCard = document.createElement('div');
+                    serviceCard.className = 'card';
+                    serviceCard.innerHTML = `
+                        <div class="card-header">
+                            <div class="card-title">${service.serviceType} - ${service.customerName}</div>
+                            <div class="status-badge status-${service.status}">${service.status.charAt(0).toUpperCase() + service.status.slice(1)}</div>
+                        </div>
+                        <div class="service-details">
+                            <p>Address: <span>${service.address}</span></p>
+                            <p>Date & Time: <span>${formatDate(service.date)}, ${service.time}</span></p>
+                            <p>Service Fee: <span>${service.cost}</span></p>
+                            <p>Your Earnings: <span>${service.partnerEarnings}</span></p>
+                            <p>Rating: <span>${service.rating || 'Not rated yet'}</span></p>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-${service.progress}"></div>
+                        </div>
+                    `;
+                    completedServicesContainer.appendChild(serviceCard);
+                });
+            }
+            
+            // Update partner stats
+            const partner = partners.find(p => p.name === currentUser && p.serviceType === partnerServiceType);
+            if (partner) {
+                document.getElementById('todayAppointments').textContent = assignedServices.length + inProgressServices.length;
+                document.getElementById('completedThisWeek').textContent = completedServices.length;
+                document.getElementById('earningsThisMonth').textContent = partner.earnings;
+                document.getElementById('overallRating').textContent = partner.rating + ' ★★★★☆';
+            }
+        }
+
+        // Update company dashboard with all data
+        function updateCompanyDashboard() {
+            // Update service overview
+            document.getElementById('inProgressCount').textContent = 
+                bookings.filter(b => b.status === 'in-progress').length;
+            document.getElementById('scheduledCount').textContent = 
+                bookings.filter(b => b.status === 'assigned' || b.status === 'pending').length;
+            document.getElementById('completedToday').textContent = 
+                bookings.filter(b => b.status === 'completed').length;
+            document.getElementById('cancelledCount').textContent = 
+                bookings.filter(b => b.status === 'cancelled').length;
+            
+            // Update partner management
+            document.getElementById('totalPartners').textContent = partners.length;
+            document.getElementById('availablePartners').textContent = 
+                partners.filter(p => p.available !== false).length;
+            document.getElementById('pendingVerification').textContent = 
+                partners.filter(p => p.verified === false).length;
+            document.getElementById('avgRating').textContent = 
+                (partners.reduce((sum, p) => sum + parseFloat(p.rating), 0) / partners.length).toFixed(1);
+            
+            // Update revenue
+            const totalRevenue = bookings
+                .filter(b => b.status === 'completed')
+                .reduce((sum, b) => sum + parseInt(b.cost.replace('₹', '').replace(',', '')), 0);
+            
+            const companyRevenue = totalRevenue * 0.3;
+            const partnerRevenue = totalRevenue * 0.7;
+            
+            document.getElementById('revenueToday').textContent = '₹' + companyRevenue.toLocaleString();
+            document.getElementById('revenueWeek').textContent = '₹' + (companyRevenue * 7).toLocaleString();
+            document.getElementById('revenueMonth').textContent = '₹' + (companyRevenue * 30).toLocaleString();
+            document.getElementById('revenueGrowth').textContent = '+12%';
+            
+            // Update all bookings
+            const allBookingsContainer = document.getElementById('allBookings');
+            allBookingsContainer.innerHTML = '';
+            
+            const recentBookings = bookings.slice(-10).reverse();
+            
+            recentBookings.forEach(booking => {
+                const bookingCard = document.createElement('div');
+                bookingCard.className = 'card';
+                bookingCard.innerHTML = `
+                    <div class="card-header">
+                        <div class="card-title">${booking.serviceType} - ${booking.customerName}</div>
+                        <div class="status-badge status-${booking.status}">${booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}</div>
+                    </div>
+                    <div class="service-details">
+                        <p>Customer: <span>${booking.customerName} (${booking.customerEmail})</span></p>
+                        <p>Service Provider: <span>${booking.assignedPartner || 'Not assigned'}</span></p>
+                        <p>Date & Time: <span>${formatDate(booking.date)}, ${booking.time}</span></p>
+                        <p>Address: <span>${booking.address}</span></p>
+                        <p>Cost: <span>${booking.cost}</span></p>
+                        <p>Partner Earnings: <span>${booking.partnerEarnings}</span></p>
+                        <p>Company Revenue: <span>₹${parseInt(booking.cost.replace('₹', '')) - parseInt(booking.partnerEarnings.replace('₹', ''))}</span></p>
+                    </div>
+                `;
+                allBookingsContainer.appendChild(bookingCard);
+            });
+            
+            // Update partner earnings
+            const partnerEarningsContainer = document.getElementById('partnerEarnings');
+            partnerEarningsContainer.innerHTML = '';
+            
+            partners.forEach(partner => {
+                const partnerCard = document.createElement('div');
+                partnerCard.className = 'card';
+                partnerCard.innerHTML = `
+                    <div class="card-header">
+                        <div class="card-title">${partner.name} (${partner.serviceType})</div>
+                    </div>
+                    <div class="service-details">
+                        <p>Email: <span>${partner.email}</span></p>
+                        <p>Phone: <span>${partner.phone}</span></p>
+                        <p>Experience: <span>${partner.experience}</span></p>
+                        <p>Rating: <span>${partner.rating} ★★★★☆</span></p>
+                        <p>Completed Jobs: <span>${partner.completedJobs}</span></p>
+                        <p>Total Earnings: <span>${partner.earnings}</span></p>
+                    </div>
+                `;
+                partnerEarningsContainer.appendChild(partnerCard);
+            });
+        }
+
+        // Update service status (for partners)
+        function updateServiceStatus(bookingId, newStatus) {
+            const booking = bookings.find(b => b.id === bookingId);
+            if (booking) {
+                if (newStatus === 'in-progress') {
+                    booking.status = 'in-progress';
+                    booking.progress = 50;
+                } else if (newStatus === 'completed') {
+                    booking.status = 'completed';
+                    booking.progress = 100;
+                    
+                    // Update partner earnings
+                    const partner = partners.find(p => p.name === currentUser);
+                    if (partner) {
+                        partner.completedJobs += 1;
+                        const earnings = parseInt(partner.earnings.replace('₹', '').replace(',', '')) + 
+                                        parseInt(booking.partnerEarnings.replace('₹', '').replace(',', ''));
+                        partner.earnings = '₹' + earnings.toLocaleString();
+                        localStorage.setItem('servisyncPartners', JSON.stringify(partners));
+                    }
+                }
+                
+                localStorage.setItem('servisyncBookings', JSON.stringify(bookings));
+                updatePartnerDashboard();
+                alert('Service status updated successfully!');
+            }
+        }
+
+        // AI Chat functionality
+        function sendChatMessage() {
+            const message = chatInput.value.trim();
+            if (message === '') return;
+            
+            // Add user message
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user';
+            userMessage.textContent = message;
+            chatMessages.appendChild(userMessage);
+            
+            // Clear input
+            chatInput.value = '';
+            
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // Simulate AI response after a short delay
+            setTimeout(() => {
+                const botResponse = getAIResponse(message);
+                const botMessage = document.createElement('div');
+                botMessage.className = 'message bot';
+                botMessage.textContent = botResponse;
+                chatMessages.appendChild(botMessage);
+                
+                // Scroll to bottom
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000);
+        }
+
+        // Simple AI response function
+        function getAIResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('hello') || lowerMessage.includes('hi')) {
+                return "Hello! I'm your ServiSync assistant. How can I help you today?";
+            } else if (lowerMessage.includes('book') || lowerMessage.includes('service')) {
+                return "To book a service, please click on the 'Book a Service' button on our website. You can select from various home services like plumbing, electrical work, cleaning, and more.";
+            } else if (lowerMessage.includes('price') || lowerMessage.includes('cost')) {
+                return "Our pricing is transparent and competitive. The cost depends on the service type and duration. You'll see the exact price before confirming your booking.";
+            } else if (lowerMessage.includes('track') || lowerMessage.includes('status')) {
+                return "You can track your service status in your dashboard. Once a service partner is assigned, you'll see real-time updates on their location and estimated arrival time.";
+            } else if (lowerMessage.includes('cancel') || lowerMessage.includes('refund')) {
+                return "You can cancel your booking up to 2 hours before the scheduled time without any charges. For refunds, please contact our customer support.";
+            } else if (lowerMessage.includes('partner') || lowerMessage.includes('verified')) {
+                return "All our service partners are thoroughly verified with background checks and certifications. Your safety is our top priority.";
+            } else if (lowerMessage.includes('support') || lowerMessage.includes('help')) {
+                return "For immediate support, you can call us at +1 (555) 123-4567 or email support@servisync.com. Our team is available 24/7 to assist you.";
+            } else {
+                return "I'm here to help with ServiSync services. You can ask me about booking, pricing, tracking, or any other service-related questions.";
+            }
+        }
+
+        // Format date for display
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+
+        // Reset booking form
+        function resetBookingForm() {
+            document.getElementById('service-type').value = '';
+            document.getElementById('service-date').value = '';
+            document.getElementById('service-address').value = '';
+            document.getElementById('special-notes').value = '';
+            serviceCategories.forEach(c => c.classList.remove('selected'));
+            timeSlots.forEach(s => s.classList.remove('selected'));
+        }
+
+        // Logout function
+        function logout() {
+            currentUser = null;
+            userType = null;
+            partnerServiceType = null;
+            
+            customerDashboard.style.display = 'none';
+            partnerDashboard.style.display = 'none';
+            companyDashboard.style.display = 'none';
+            
+            landingPage.style.display = 'block';
+            
+            // Reset login forms
+            document.getElementById('customer-email').value = '';
+            document.getElementById('customer-password').value = '';
+            document.getElementById('partner-email').value = '';
+            document.getElementById('partner-password').value = '';
+            document.getElementById('partner-service').value = '';
+            document.getElementById('company-email').value = '';
+            document.getElementById('company-password').value = '';
+        }
+    </script>
+</body>
+</html>
